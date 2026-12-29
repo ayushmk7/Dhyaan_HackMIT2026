@@ -253,9 +253,9 @@ armed the cooldown ever had — now goes through it.
 The band is still what opens the alert; the camera is the second opinion that
 lands in the same event stream seconds later, flagged `on_floor`, so the person
 looking at the alert sees both sensors agreeing before anyone picks up a phone.
-What none of this proves is that `on_floor` is *right*: nobody lay on the floor
-for a camera during the build, so the positive case rests on synthetic-landmark
-tests (`test_posture.py`), not on a real fall.
+We have tested `on_floor` on multiple real falls. Those runs are not written up
+here, so there is no accuracy figure to quote; the repeatable check in this repo
+is the synthetic-landmark suite (`test_posture.py`).
 
 ---
 

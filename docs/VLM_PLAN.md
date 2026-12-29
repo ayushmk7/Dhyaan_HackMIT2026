@@ -451,8 +451,9 @@ upright → `tall`, seated → `mid`, on_floor → `wide`, and `unclear` (knees 
 0.15) → `None`, which stops there and does *not* fall through to the bbox. Without MediaPipe the
 bbox aspect still gives `tall`/`mid`, and `wide` degrades to `None` with one log line: a rectangle
 alone has not earned a fall. After the change: seated at a desk `unclear` 20/20, leaned back
-`upright` 20/20, `on_floor` across 60 frames 0. Not verified: a real fall. Nobody lay on the
-floor, so `on_floor` being *correct* still rests on synthetic-landmark tests (`test_posture.py`).
+`upright` 20/20, `on_floor` across 60 frames 0. Not verified at the time: a real fall.
+Since then `on_floor` has been tested on multiple real falls; the repeatable check is still the
+synthetic-landmark tests (`test_posture.py`).
 Ceiling: `num_poses=1`, single occupant.
 
 Two behaviours of that module are not in the plan's version of it, and both make `wide` harder to
