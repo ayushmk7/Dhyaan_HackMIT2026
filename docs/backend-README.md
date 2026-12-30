@@ -482,10 +482,11 @@ feels.
   box, and when nothing overlaps it reports *not seen* rather than adopting
   whoever is now the biggest box. A re-entry after a long occlusion is a new
   subject, which is the safe direction.
-- **`on_floor` is unverified on a real fall.** The bbox heuristic was replaced
+- **`on_floor` has no measured accuracy yet.** The bbox heuristic was replaced
   by pose landmarks after it called someone seated at a desk `on_floor` 20
-  frames out of 20; `unclear` is now a first-class answer. Nobody has lain on the
-  floor for the test, so its correctness rests on synthetic-landmark tests.
+  frames out of 20; `unclear` is now a first-class answer. It has been
+  tested on multiple real falls, but those runs are not written up; the
+  repeatable check is the synthetic-landmark tests.
 - **Two MPS consumers, one queue.** The detector and Ollama share the GPU. A VLM
   call in flight spiked the detector to 824 ms and 2.7 s at every frame, which
   is why stage 3b (COCO revert only) runs every 3rd frame and the VLM runs on
