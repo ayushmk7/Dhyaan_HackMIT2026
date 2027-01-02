@@ -58,7 +58,7 @@ async def m():
     if not fps:
         print("   NO FINGERPRINTS FOUND — refusing to wipe.", file=sys.stderr)
         print("   Either the survey was never run, or a previous reset lost it.", file=sys.stderr)
-        print("   Recover: backend/.venv/bin/python -m scripts.restore_fps <backup.json>", file=sys.stderr)
+        print("   Recover: cd backend && .venv/bin/python -m scripts.restore_fps <backup.json>", file=sys.stderr)
         print("   or re-walk the rooms in the app. Nothing was changed.", file=sys.stderr)
         raise SystemExit(2)
     # Server-side clone first: no JSON type round-trip, so datetimes stay
