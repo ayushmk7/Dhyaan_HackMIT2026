@@ -4,7 +4,7 @@ Uses the shared `db` / `client` / `resident` fixtures from tests/conftest.py.
 Run: .venv/bin/python -m pytest tests/test_setup.py -x -q
 """
 
-from app.location import _fingerprints_for, classify
+from app.location import _fingerprints_for, _scan_vector, classify
 
 # ---------------------------------------------------------------------------
 # 2. POST /admin/simulate
@@ -160,7 +160,11 @@ async def test_survey_flow_stores_fingerprint_classify_reads(client, resident, d
     # This is the test that matters: location.classify() actually accepts the
     # shape survey/stop wrote, via the same loader observe() uses.
     fingerprints = await _fingerprints_for(resident)
-    zone, conf = classify({"bcn-kitchen": -51, "ap1": -59}, fingerprints)
+    scan = _scan_vector({
+        "beacons": [{"uuid": "bcn-kitchen", "rssi": -51}],
+        "wifi": [{"bssid": "ap1", "rssi": -59}],
+    })
+    zone, conf = classify(scan, fingerprints)
     assert zone == "kitchen"
     assert conf > 0.5
 

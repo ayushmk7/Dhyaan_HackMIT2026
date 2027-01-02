@@ -27,6 +27,15 @@ def test_classify_matches_kitchen():
     assert conf > 0.5
 
 
+def test_classify_unknown_when_half_the_anchors_are_missing():
+    """The stage failure: the anchor that separates the two rooms dropped out."""
+    two_rooms = [
+        {"zone": "kitchen", "vector": {"bcn_kitchen": -40, "bcn_living": -62}},
+        {"zone": "living_room", "vector": {"bcn_kitchen": -55, "bcn_living": -20}},
+    ]
+    assert classify({"bcn_kitchen": -52}, two_rooms) == ("location_unknown", 0.0)
+
+
 def test_classify_garbage_is_unknown():
     zone, conf = classify(GARBAGE_SCAN, FINGERPRINTS)
     assert zone == "location_unknown"

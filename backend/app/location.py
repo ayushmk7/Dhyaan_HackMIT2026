@@ -38,6 +38,19 @@ K = 3                    # k-NN neighbors, §7.3 layer 1
 PENALTY_DB = 20.0        # cost of an anchor seen in one vector and not the other
 EPS = 1.0                # inverse-distance weight epsilon
 KNN_UNKNOWN_L = 0.35     # layer-1 confidence floor -> "garbage scan" (never a confident wrong room)
+# The fraction of the site's anchors a scan must actually hear before we are
+# willing to name a room. Measured on stage: standing in the kitchen with the
+# kitchen anchor at -52 and the other anchor not heard at all, k-NN returned
+# living_room at confidence 1.0 — because the missing-anchor penalty is
+# symmetric, it cancels between candidates, and the decision falls to the one
+# anchor that was heard, whose level happened to sit nearer the living-room
+# fingerprint. The anchor that actually separates those two rooms (-62 vs -20,
+# a 42 dB gap) was the one that dropped out. A wrist band against a body drops
+# adverts constantly, so this is the common case, not the edge case.
+# ponytail: a flat fraction over every anchor in the fingerprint set. Ceiling:
+# it cannot tell a decisive anchor from a redundant one. Upgrade: weight each
+# anchor by how much it separates the zones it appears in.
+ANCHOR_COVERAGE = float(os.getenv("ANCHOR_COVERAGE", "0.6"))
 
 ZETA = 1e-4              # HMM teleport floor, keeps a zeroed posterior recoverable
 BETA, ETA = 1.5, 0.02    # emission tempering: sharpen, then floor
@@ -112,6 +125,12 @@ def classify(scan: dict, fingerprints: list[dict]) -> tuple[str, float]:
     """
     lik = _knn_likelihood(scan, fingerprints)
     if not lik:
+        return "location_unknown", 0.0
+    # Did we hear enough of the site to be entitled to an opinion? An anchor the
+    # scan missed is not a small penalty on one candidate, it is the discriminator
+    # missing from all of them.
+    anchors = {k for f in fingerprints for k in (f.get("vector") or {})}
+    if anchors and len(anchors & set(scan)) / len(anchors) < ANCHOR_COVERAGE:
         return "location_unknown", 0.0
     top = max(lik, key=lik.get)
     conf = lik[top]
