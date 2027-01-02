@@ -42,7 +42,7 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import {
   Btn, Card, Chip, DataLabel, EmptyState, ErrorState, EventRow, Field, LoadingState, Marquee,
-  Refusal, RoomTimeBar, Row, RowGroup, Rule, Screen, Slab, Sparkline, Stagger, StateChip, Txt,
+  Refusal, RoomTimeBar, Row, RowGroup, Rule, Screen, Slab, Stagger, StateChip, Txt,
 } from '@/components';
 import { api } from '@/lib/api';
 import { readout, resident as copy } from '@/lib/copy/staff';
@@ -89,18 +89,16 @@ function BaselineRow({ b }: { b: BaselineFeature }) {
       </Row>
 
       <View style={{ marginTop: sp(2) }}>
-        {pts.length >= 2 ? (
-          // Deviating = "worth a look" = the accent, which is the one thing
-          // blue means. A line that means nothing is a quiet grey.
-          <Sparkline series={pts} tone={deviating ? t.accent : t.inkMuted} />
-        ) : last == null ? (
+        {last == null ? (
           // No history endpoint and no last value: say so rather than drawing
           // a chart of nothing.
           <Txt kind="caption" tone="muted">{copy.routine.noReading}</Txt>
         ) : (
           <Row gap={2} style={{ alignItems: 'baseline' }}>
             <Txt kind="data" tone={deviating ? 'warn' : 'ink'}>{fmt(last)}</Txt>
-            <Txt kind="caption" tone="muted">{copy.routine.oneReading(b.unit)}</Txt>
+            <Txt kind="caption" tone="muted">
+              {pts.length >= 2 ? copy.routine.latest(b.unit) : copy.routine.oneReading(b.unit)}
+            </Txt>
               {/* voice-ok: an empty state, which docs/frontend-DESIGN.md exempts. */}
           </Row>
         )}

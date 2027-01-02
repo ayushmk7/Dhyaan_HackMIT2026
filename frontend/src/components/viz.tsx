@@ -195,47 +195,6 @@ export function LadderTimeline({ steps, night }: { steps: LadderStep[]; night?: 
   );
 }
 
-// ---- Sparkline -----------------------------------------------------------------------
-
-/**
- * The last three bars take `tone` (default: the surface's ink); the rest are
- * the hairline grey. Pass the accent when the series is deviating and the
- * ink when it is not: that is the only difference between the two, and it
- * is enough with the word beside it.
- */
-export function Sparkline({ series, tone, height = 34 }: { series: number[]; tone?: string; height?: number }) {
-  const c = useSurfaceColors();
-  // The real backend sends one point per feature (`last_value`), or none at
-  // all when a baseline hasn't been learned yet. A one-bar "trend" is a lie
-  // and an empty one used to render as a silent void, so both say so.
-  if (series.length < 2) {
-    return (
-      <View style={{ height, justifyContent: 'flex-end' }}>
-        <Txt kind="caption" tone="muted">
-          {/* voice-ok: an empty state, which docs/frontend-DESIGN.md exempts. */}
-          {series.length === 0 ? 'No readings yet' : 'Only one reading so far'}
-        </Txt>
-      </View>
-    );
-  }
-  const max = Math.max(...series, 1);
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 3, height }}>
-      {series.map((v, i) => (
-        <View
-          key={i}
-          style={{
-            flex: 1,
-            height: Math.max(3, (v / max) * height),
-            borderRadius: 2,
-            backgroundColor: i >= series.length - 3 ? (tone ?? c.ink) : c.line,
-          }}
-        />
-      ))}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   // Square, not a pill, and taller: it is a measurement, and a rounded end
   // lies about where the first and last segment actually begin.

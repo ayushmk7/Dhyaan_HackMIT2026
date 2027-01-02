@@ -151,6 +151,7 @@ export const resident = {
     usual: 'Usual',
     noReading: 'No reading recorded yet.',
     oneReading: (unit: string) => `${unit} · one reading, no trend yet`,
+    latest: (unit: string) => `${unit} · latest`,
   },
   today: {
     title: 'Today',

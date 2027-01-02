@@ -73,8 +73,8 @@
   "rf": {
     "site_uuid": "eee6331c-6ea1-4873-83ed-ae648d10e07f",
     "major": 1,
-    "ble_scan_seconds": 3,
-    "ble_scan_period_s": 20,
+    "ble_scan_seconds": 2,
+    "ble_scan_period_s": 3,
     "ble_scan_mode": "passive",
     "wifi_scan_period_s": 60,
     "min_adverts_n": 3,
